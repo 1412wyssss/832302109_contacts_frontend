@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系人管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📒 联系人管理系统</h1>
+            <p class="subtitle">新增搜索功能和生日提醒</p>
+        </header>
+
+        <!-- 搜索框 -->
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="🔍 搜索联系人（姓名、电话、邮箱、地址）">
+                <button id="clear-search" style="display: none;">✕</button>
+            </div>
+        </div>
+
+        <!-- 生日提醒区域 -->
+        <div class="birthday-section">
+            <h2>🎂 即将过生日的联系人</h2>
+            <div id="birthday-list" class="birthday-list">
+                <!-- 生日提醒将通过JavaScript动态添加 -->
+            </div>
+        </div>
+
+        <!-- 添加/编辑联系人表单 -->
+        <div class="form-section">
+            <h2 id="form-title">添加新联系人</h2>
+            <form id="contact-form">
+                <input type="hidden" id="contact-id">
+                <div class="form-group">
+                    <label for="name">姓名 *</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">电话 *</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email">
+                </div>
+                <div class="form-group">
+                    <label for="address">地址</label>
+                    <input type="text" id="address">
+                </div>
+                <div class="form-group">
+                    <label for="birthday">生日</label>
+                    <input type="date" id="birthday">
+                    <small>记录生日后，系统会自动提醒</small>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" id="submit-btn">添加联系人</button>
+                    <button type="button" id="cancel-btn" style="display: none;">取消</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 联系人列表 -->
+        <div class="contacts-section">
+            <h2>联系人列表</h2>
+            <div id="contacts-count" class="contacts-count"></div>
+            <div id="contacts-list" class="contacts-list">
+                <!-- 联系人将通过JavaScript动态添加 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
